@@ -1,7 +1,7 @@
 # for backend
 *.iml
-/.idea
-**/target/
+.idea/
+target/
 .classpath
 .project
 .DS_Store
@@ -18,3 +18,4 @@ package-lock.json
 .claude
 .specify
 specs
+.run/
