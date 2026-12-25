@@ -36,4 +36,6 @@ public interface XxlJobGroupMapper {
                              @Param("appname") String appname,
                              @Param("name") String name);
 
+    public List<XxlJobGroup> findList(@Param("appname") String appname);
+
 }
