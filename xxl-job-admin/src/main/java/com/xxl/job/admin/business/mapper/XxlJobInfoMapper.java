@@ -69,4 +69,20 @@ public interface XxlJobInfoMapper {
 	 */
 	public int scheduleBatchUpdate(@Param("list") List<XxlJobInfo> jobInfoList);
 
+	/**
+	 * find job info list by condition, order by id desc
+	 *
+	 * 	1、valid "jobGroup gt 0", skip group filter otherwise
+	 * 	2、valid "triggerStatus gte 0", skip status filter otherwise
+	 * 	3、jobDesc、executorHandler、author use fuzzy match ("like '%xxx%'"), skip when null or empty
+	 *
+	 * @param jobGroup job group id, effective when greater than 0
+	 * @param triggerStatus trigger status (0: stop, 1: running), effective when greater than or equal to 0
+	 * @param jobDesc job description, fuzzy match
+	 * @param executorHandler executor handler, fuzzy match
+	 * @param author author, fuzzy match
+	 * @return job info list, order by id desc
+	 */
+	public List<XxlJobInfo> findList(int jobGroup, int triggerStatus, String jobDesc, String executorHandler, String author);
+
 }

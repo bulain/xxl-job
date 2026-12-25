@@ -88,4 +88,11 @@
 		</trim>
 	</select>
 
+	<select id="findList" parameterType="java.util.HashMap" resultMap="XxlJobGroup">
+		SELECT <include refid="Base_Column_List" />
+		FROM xxl_job_group AS t
+		WHERE t.app_name = #{appname}
+		ORDER BY t.id ASC
+	</select>
+
 </mapper>

@@ -162,7 +162,7 @@ public class XxlJobServiceImpl implements XxlJobService {
 		jobInfo.setUpdateTime(new Date());
 		jobInfo.setGlueUpdatetime(new Date());
 		// remove the whitespace
-		jobInfo.setExecutorHandler(jobInfo.getExecutorHandler().trim());
+		jobInfo.setExecutorHandler(StringTool.trim(jobInfo.getExecutorHandler()));
 		xxlJobInfoMapper.save(jobInfo);
 		if (jobInfo.getId() < 1) {
 			return Response.ofFail ( (I18nUtil.getString("jobinfo_field_add")+I18nUtil.getString("system_fail")) );
@@ -297,7 +297,7 @@ public class XxlJobServiceImpl implements XxlJobService {
 		exists_jobInfo.setMisfireStrategy(jobInfo.getMisfireStrategy());
 		exists_jobInfo.setExecutorRouteStrategy(jobInfo.getExecutorRouteStrategy());
 		// remove the whitespace
-		exists_jobInfo.setExecutorHandler(jobInfo.getExecutorHandler().trim());
+		exists_jobInfo.setExecutorHandler(StringTool.trim(jobInfo.getExecutorHandler()));
 		exists_jobInfo.setExecutorParam(jobInfo.getExecutorParam());
 		exists_jobInfo.setExecutorBlockStrategy(jobInfo.getExecutorBlockStrategy());
 		exists_jobInfo.setExecutorTimeout(jobInfo.getExecutorTimeout());
